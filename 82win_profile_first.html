@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f21d2b" />
+  <title>82Lottery-Best Casino</title>
+
+<style>
+/* =========================================================================
+ * style.css — "Agency" dashboard
+ * Design base width: 375px. Colours come from CSS variables, which
+ * script.js fills from dashboardConfig.colors.
+ * ========================================================================= */
+
+:root {
+  --primary: #f21d2b;
+  --primary-dark: #d11522;
+  --primary-light: #ff5f64;
+  --background: #f5f5fa;
+  --card: #ffffff;
+  --text: #333333;
+  --secondary: #888888;
+  --nav-inactive: #8c8c96;
+  --line: #ececf2;
+
+  --app-width: 375px;
+  --header-h: 48px;
+  --nav-h: 60px;
+  --radius: 12px;
+  --gutter: 12px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: var(--background);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+/* ---------- App shell ---------- */
+.app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--app-width);
+  height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+  background: var(--background);
+  overflow: hidden;
+}
+
+/* Desktop: centered mobile preview */
+@media (min-width: 481px) {
+  body { display: flex; align-items: center; justify-content: center; background: #d9d9e3; }
+  .app {
+    height: min(812px, 96vh);
+    border-radius: 28px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+  }
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  position: relative;
+  flex: 0 0 var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+.app-title { font-size: 17px; font-weight: 600; color: var(--text); }
+.icon-btn {
+  position: absolute; right: 12px; top: 50%;
+  transform: translateY(-50%);
+  width: 28px; height: 28px;
+  display: grid; place-items: center;
+  color: var(--primary);
+  border-radius: 8px;
+  transition: transform .12s, background .15s;
+}
+.icon-btn:active { transform: translateY(-50%) scale(.9); background: rgba(242, 29, 43, .1); }
+.icon-btn .icon { width: 22px; height: 22px; }
+
+/* ---------- Scroll area ---------- */
+.app-main {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 24px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---------- Icons ---------- */
+.icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.icon-img { width: 22px; height: 22px; object-fit: contain; flex: none; }
+.icon-emoji { font-size: 20px; line-height: 22px; width: 22px; text-align: center; flex: none; }
+
+/* ---------- Hero (red gradient commission block) ---------- */
+.hero {
+  padding-top: 14px;
+  padding-bottom: 0;
+  text-align: center;
+  background: linear-gradient(180deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: #fff;
+}
+.hero-commission { font-size: 26px; font-weight: 700; line-height: 1.1; }
+.hero-pill {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--primary);
+  background: #fff;
+  border-radius: 14px;
+}
+.hero-hint { margin: 9px 12px 14px; font-size: 11px; opacity: .95; }
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0 12px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  color: var(--text);
+  box-shadow: 0 3px 12px rgba(130, 20, 30, .08);
+}
+.hero-col + .hero-col { border-left: 1px solid #f0f0f4; }
+.hero-col-title {
+  min-height: 47px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 5px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: #f43b3b;
+}
+.hero-col-body {
+  padding: 8px 7px 9px;
+  background: #fff;
+}
+
+/* ---------- Statistic (value over label) ---------- */
+.stat { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 5px 4px 7px; }
+.stat-value { font-size: 13px; font-weight: 600; line-height: 1.35; }
+.stat-label { font-size: 11px; line-height: 1.3; color: var(--text); }
+
+/* ---------- Invitation Link button ---------- */
+.btn-primary {
+  display: block;
+  width: calc(100% - 44px);
+  margin: 20px 22px 16px;
+  height: 43px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .25px;
+  color: #fff;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  border-radius: 24px;
+  box-shadow: 0 4px 10px rgba(242, 29, 43, .22);
+  transition: transform .12s, box-shadow .12s, filter .12s;
+}
+.btn-primary:active { transform: scale(.97); filter: brightness(.95); box-shadow: 0 1px 4px rgba(242, 29, 43, .3); }
+
+/* ---------- List cards ---------- */
+.card {
+  display: flex;
+  align-items: center;
+  width: calc(100% - (var(--gutter) * 2));
+  height: 52px;
+  margin: 0 var(--gutter) 16px;
+  padding: 0 14px;
+  text-align: left;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
+  transition: transform .12s, background .15s;
+}
+.card:active { transform: scale(.985); background: #fafafd; }
+.card-icon { display: grid; place-items: center; margin-right: 10px; }
+.card-label { flex: 1; font-size: 13px; font-weight: 500; color: var(--text); }
+.card-right { display: flex; align-items: center; gap: 6px; font-size: 10px; color: #3b6fb6; }
+.card-chevron { width: 16px; height: 16px; color: var(--text); }
+.card-right .icon { width: 14px; height: 14px; color: var(--secondary); }
+
+/* ---------- Promotion data ---------- */
+.promo {
+  margin: 0 var(--gutter);
+  padding: 12px 12px 8px;
+  background: var(--card);
+  border-radius: var(--radius);
+}
+.promo-head { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 13px; font-weight: 700; }
+.promo-head .icon { width: 18px; height: 18px; }
+.promo-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.promo-grid .stat { padding: 8px 6px; }
+.promo-grid .stat:nth-child(odd)  { border-right: 1px solid var(--line); }
+.promo-grid .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+.promo-grid .stat-value { font-size: 15px; font-weight: 600; }
+.promo-grid .stat-label { font-size: 11px; margin-top: 2px; }
+
+/* ---------- Bottom navigation (fixed to the bottom of the app) ---------- */
+.bottom-nav {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #fff;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, .04);
+  z-index: 5;
+}
+.nav-item {
+  flex: 1;
+  height: var(--nav-h);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px;
+  font-size: 10px;
+  color: var(--nav-inactive);
+  transition: color .15s, transform .12s;
+}
+.nav-item:active { transform: scale(.94); }
+.nav-item .icon { width: 22px; height: 22px; }
+.nav-item.active { color: var(--primary); }
+
+/* Raised round centre button */
+.nav-item.featured .nav-icon-wrap {
+  width: 52px; height: 52px;
+  margin-top: -24px;
+  display: grid; place-items: center;
+  color: #fff;
+  background: linear-gradient(180deg, var(--primary-light), var(--primary));
+  border: 4px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 -2px 8px rgba(242, 29, 43, .25);
+}
+.nav-item.featured .icon { width: 24px; height: 24px; }
+.nav-item.featured { justify-content: flex-start; padding-top: 0; }
+
+/* ---------- Placeholder pages ---------- */
+.page-placeholder { padding: 40px 24px; text-align: center; }
+.page-placeholder h2 { margin-bottom: 8px; font-size: 18px; }
+.page-placeholder p { font-size: 13px; color: var(--secondary); }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--nav-h) + 24px);
+  max-width: 80%;
+  padding: 8px 16px;
+  font-size: 12px;
+  color: #fff;
+  background: rgba(0, 0, 0, .78);
+  border-radius: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity .2s, transform .2s;
+  z-index: 10;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Account page (added) ---------- */
+.app.on-account .app-header { display: none; }
+.account-page { padding-bottom: 8px; }
+.acct-top {
+  height: 190px;
+  padding: 27px 16px 0;
+  background: linear-gradient(90deg, #cf0305 0%, #f2403a 100%);
+}
+.acct-profile { display: flex; align-items: flex-start; gap: 12px; }
+.acct-avatar {
+  width: 70px; height: 70px;
+  flex: none; display: block;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.acct-info { min-width: 0; padding-top: 3px; }
+.acct-name {
+  display: flex; align-items: center; gap: 6px;
+  color: #fff; font-size: 17px; font-weight: 700; line-height: 1.2;
+  word-break: break-all;
+}
+.acct-vip {
+  flex: none;
+  padding: 1px 8px;
+  font-size: 9px; font-weight: 700; letter-spacing: .3px;
+  color: #fff;
+  background: linear-gradient(180deg, #d9d9e0, #a9a9b6);
+  border-radius: 9px;
+}
+.acct-uid {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-top: 7px; padding: 2px 10px;
+  color: #fff; font-size: 11px; font-weight: 600;
+  background: #feaa57;
+  border-radius: 12px;
+}
+.acct-uid-sep { opacity: .8; }
+.acct-uid .acct-copy {
+  width: 13px; height: 13px; padding: 0;
+  display: grid; place-items: center;
+  color: #fff; background: rgba(255, 255, 255, .28);
+  border-radius: 3px;
+}
+.acct-uid .acct-copy .icon { width: 9px; height: 9px; stroke-width: 2.2; }
+.acct-login { margin-top: 9px; color: #fff; font-size: 11px; font-weight: 500; }
+
+.acct-balance {
+  position: relative;
+  margin: -66px 11px 0;
+  padding: 14px 16px 12px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
+}
+.acct-balance-label { font-size: 14px; color: var(--secondary); }
+.acct-balance-row {
+  display: flex; align-items: center; gap: 8px;
+  padding-bottom: 12px; margin-top: 4px;
+  border-bottom: 1px solid var(--line);
+}
+.acct-balance-amount { font-size: 26px; font-weight: 700; color: var(--text); line-height: 1.2; }
+.acct-refresh { width: 22px; height: 22px; display: grid; place-items: center; color: #b4b4be; border-radius: 50%; }
+.acct-refresh .icon { width: 16px; height: 16px; }
+.acct-refresh.spin .icon { animation: acct-spin .6s linear; }
+@keyframes acct-spin { to { transform: rotate(360deg); } }
+
+.acct-actions { display: grid; grid-template-columns: repeat(4, 1fr); padding-top: 12px; }
+.acct-action {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--text);
+  transition: transform .12s;
+}
+.acct-action:active { transform: scale(.94); }
+.acct-action svg { width: 36px; height: 36px; display: block; }
+
+.acct-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 11px 0; }
+.acct-tile {
+  display: flex; align-items: center; gap: 10px;
+  min-width: 0; padding: 14px 12px;
+  text-align: left;
+  background: #fff; border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .04);
+  transition: transform .12s, background .15s;
+}
+.acct-tile:active { transform: scale(.97); background: #fafafd; }
+.acct-tile svg { width: 32px; height: 32px; flex: none; display: block; }
+.acct-tile-text { min-width: 0; display: flex; flex-direction: column; }
+.acct-tile-title { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.25; }
+.acct-tile-sub { font-size: 11px; color: var(--secondary); line-height: 1.25; }
+
+.acct-list { margin: 12px 11px 0; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, .04); }
+.acct-row {
+  display: flex; align-items: center;
+  width: 100%; min-height: 54px; padding: 0 14px;
+  text-align: left; font-size: 14px; color: var(--text);
+  border-bottom: 1px solid var(--line);
+  transition: background .15s;
+}
+.acct-row:last-child { border-bottom: 0; }
+.acct-row:active { background: #fafafd; }
+.acct-row svg.acct-row-icon { width: 24px; height: 24px; margin-right: 10px; flex: none; }
+.acct-row-label { flex: 1; }
+.acct-row-value { margin-right: 6px; font-size: 13px; color: var(--text); }
+.acct-row .icon { width: 16px; height: 16px; color: var(--text); }
+
+</style>
+<script>
+/* =========================================================================
+ * config.js  —  SINGLE SOURCE OF TRUTH for the "Agency" dashboard
+ * -------------------------------------------------------------------------
+ * Edit values here; nothing else needs to be touched for normal changes.
+ * All numbers are DEMO DATA. Nothing connects to a real user, payment or
+ * commission system.
+ *
+ * Value paths:  anything that shows a number uses a "path" such as
+ * "statistics.direct.register". The path points to a value in this object.
+ * ========================================================================= */
+
+const dashboardConfig = {
+  /* ---------- Header & hero ---------- */
+  title: "Agency",
+  commission: "12,500",
+  commissionStatus: "Yesterday's total commission",
+  commissionHint: "Upgrade the level to increase commission income",
+  invitationCode: "325324643125",
+  invitationLink: "https://www.wmkhzy82.com/#/register?invitationCode=325324643125",
+
+  /* Notification icon (top-right of the header) */
+  notification: {
+    icon: "bell",
+    action: { type: "toast", message: "No new notifications" }
+  },
+
+  /* ---------- Theme (written to CSS variables at start-up) ---------- */
+  colors: {
+    primary: "#f21d2b",
+    primaryDark: "#d11522",     // dark band behind "Direct / Team subordinates"
+    primaryLight: "#ff5f64",    // lower end of the red hero gradient
+    background: "#f5f5fa",
+    card: "#ffffff",
+    text: "#333333",
+    secondary: "#888888",
+    navInactive: "#8c8c96",
+    line: "#ececf2"
+  },
+
+  /* ---------- Statistics (demo data) ---------- */
+  statistics: {
+    directSubordinates: 672,
+    teamSubordinates: 647,
+    registeredUsers: 0,
+    deposits: 0,
+    depositAmount: 0,
+    withdrawals: 0,
+
+    // Values shown in the two-column box inside the red hero
+    direct: { register: 856, depositNumber: 524, depositAmount: "329645", firstDeposit: 453 },
+    team:   { register: 843, depositNumber: 486, depositAmount: "265328", firstDeposit: 453 }
+  },
+
+  promotionData: {
+    thisWeek: 3250,
+    totalCommission: 12500,
+    directSubordinates: 672,
+    totalSubordinates: 647
+  },
+
+  /* ---------- Two-column statistics box in the hero ---------- */
+  heroStats: [
+    {
+      title: "Direct subordinates",
+      rows: [
+        { label: "Number of register",                     path: "statistics.direct.register",      valueColor: "#1aa6b7" },
+        { label: "Deposit number",                         path: "statistics.direct.depositNumber", valueColor: "#1aa6b7" },
+        { label: "Deposit amount",                         path: "statistics.direct.depositAmount", valueColor: "#e6a23c" },
+        { label: "Number of people making first deposit",  path: "statistics.direct.firstDeposit",  valueColor: "#e6a23c" }
+      ]
+    },
+    {
+      title: "Team subordinates",
+      rows: [
+        { label: "Number of register",                     path: "statistics.team.register",      valueColor: "#1aa6b7" },
+        { label: "Deposit number",                         path: "statistics.team.depositNumber", valueColor: "#1aa6b7" },
+        { label: "Deposit amount",                         path: "statistics.team.depositAmount", valueColor: "#e6a23c" },
+        { label: "Number of people making first deposit",  path: "statistics.team.firstDeposit",  valueColor: "#e6a23c" }
+      ]
+    }
+  ],
+
+  /* ---------- Dashboard sections (rendered top to bottom) ----------
+   * type: "hero" | "button" | "card" | "promotion"
+   * Reorder, add or delete objects to change the page.
+   *
+   * action types:
+   *   { type: "copy",  source: "invitationCode", message: "..." }   // source = config path
+   *   { type: "link",  url: "https://...", target: "_blank" }
+   *   { type: "toast", message: "..." }
+   *   { type: "page",  page: "wallet" }                              // switch bottom-nav page
+   *   { type: "custom", handler: () => { ... } }
+   * ---------------------------------------------------------------- */
+  sections: [
+    { id: "hero", type: "hero" },
+
+    {
+      id: "invite-button", type: "button",
+      label: "INVITATION LINK",
+      action: { type: "copy", source: "invitationLink", message: "Invitation link copied" }
+    },
+
+    {
+      id: "partner-rewards", type: "card",
+      label: "Partner rewards", icon: "gift", iconColor: "#2a6df4",
+      action: { type: "toast", message: "Partner rewards (demo)" }
+    },
+    {
+      id: "copy-code", type: "card",
+      label: "Copy invitation code", icon: "clipboard", iconColor: "#e8503a",
+      right: { kind: "copy", source: "invitationCode" },       // shows code + copy icon
+      action: { type: "copy", source: "invitationCode", message: "Invitation code copied" }
+    },
+    {
+      id: "subordinate-data", type: "card",
+      label: "Subordinate data", icon: "users", iconColor: "#e8503a",
+      action: { type: "link", url: "https://82win.tiiny.site", target: "_blank" }
+    },
+    {
+      id: "commission-detail", type: "card",
+      label: "Commission detail", icon: "dollar", iconColor: "#e8503a",
+      action: { type: "toast", message: "Commission detail (demo)" }
+    },
+    {
+      id: "invitation-rules", type: "card",
+      label: "Invitation rules", icon: "book", iconColor: "#e8503a",
+      action: { type: "toast", message: "Invitation rules (demo)" }
+    },
+    {
+      id: "agent-service", type: "card",
+      label: "Agent line customer service", icon: "headset", iconColor: "#e8503a",
+      action: { type: "toast", message: "Customer service (demo)" }
+    },
+    {
+      id: "rebate-ratio", type: "card",
+      label: "Rebate ratio", icon: "percent", iconColor: "#e8503a",
+      action: { type: "toast", message: "Rebate ratio (demo)" }
+    },
+
+    {
+      id: "promotion-data", type: "promotion",
+      title: "Promotion data", icon: "chart", iconColor: "#e8503a",
+      items: [
+        { label: "This Week",                               path: "promotionData.thisWeek",            valueColor: "#333333", labelColor: "#888888" },
+        { label: "Total commission",                        path: "promotionData.totalCommission",     valueColor: "#333333", labelColor: "#9b5de5" },
+        { label: "Direct Subordinate",                      path: "promotionData.directSubordinates",  valueColor: "#2a6df4", labelColor: "#9b5de5" },
+        { label: "Total number of subordinates in the team", path: "promotionData.totalSubordinates",  valueColor: "#333333", labelColor: "#f0a030" }
+      ]
+    }
+  ],
+
+  /* ---------- Account page (profile screen) ---------- */
+  account: {
+    avatar: "data:image/png;base64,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",
+    name: "MEMBERNNGICZ0E",
+    vip: "VIP",
+    uid: "4643125",
+    lastLogin: "2026-11-11 20:51:27",
+    balance: "\u20B90.47",
+    language: "English",
+    quickActions: [
+      { id: "arwallet", label: "ARWallet", icon: "arwallet", action: { type: "toast", message: "ARWallet (demo)" } },
+      { id: "deposit",  label: "Deposit",  icon: "deposit",  action: { type: "toast", message: "Deposit (demo)" } },
+      { id: "withdraw", label: "Withdraw", icon: "withdraw", action: { type: "toast", message: "Withdraw (demo)" } },
+      { id: "vip",      label: "VIP",      icon: "vip",      action: { type: "toast", message: "VIP (demo)" } }
+    ],
+    tiles: [
+      { id: "game-history", title: "Game History", sub: "My game history",        icon: "gameHistory", action: { type: "toast", message: "Game History (demo)" } },
+      { id: "transaction",  title: "Transaction",  sub: "My transaction history", icon: "transaction", action: { type: "toast", message: "Transaction (demo)" } },
+      { id: "deposit-hist", title: "Deposit",      sub: "My deposit history",     icon: "depositHist", action: { type: "toast", message: "Deposit history (demo)" } },
+      { id: "withdraw-hist",title: "Withdraw",     sub: "My withdraw history",    icon: "withdrawHist",action: { type: "toast", message: "Withdraw history (demo)" } }
+    ],
+    menu: [
+      { id: "notification", label: "Notification",       icon: "bell",   action: { type: "toast", message: "No new notifications" } },
+      { id: "gifts",        label: "Gifts",              icon: "gift",   action: { type: "toast", message: "Gifts (demo)" } },
+      { id: "coupons",      label: "My Top-Up Coupons",  icon: "ticket", action: { type: "toast", message: "Top-Up Coupons (demo)" } },
+      { id: "tournament",   label: "My Tournament",      icon: "flag",   action: { type: "toast", message: "My Tournament (demo)" } },
+      { id: "game-stats",   label: "Game statistics",    icon: "bars",   action: { type: "toast", message: "Game statistics (demo)" } },
+      { id: "language",     label: "Language",           icon: "globe",  valuePath: "account.language", action: { type: "toast", message: "Language (demo)" } }
+    ]
+  },
+
+  /* ---------- Bottom navigation ----------
+   * view: "dashboard" shows the dashboard above; any other item shows a
+   * simple placeholder page using its title/message.
+   * featured: true gives the raised round centre button.
+   * ---------------------------------------------------------------- */
+  activeNav: "account",
+  navigation: [
+    { id: "home",      label: "Home",      icon: "home",    title: "Home",      message: "Home page placeholder (demo)." },
+    { id: "activity",  label: "Activity",  icon: "star",    title: "Activity",  message: "Activity page placeholder (demo)." },
+    { id: "promotion", label: "Promotion", icon: "diamond", view: "dashboard", featured: true },
+    { id: "wallet",    label: "Wallet",    icon: "wallet",  title: "Wallet",    message: "Wallet page placeholder (demo). No real payments." },
+    { id: "account",   label: "Account",   icon: "user",    view: "account",   title: "Account",   message: "Account page placeholder (demo)." }
+  ]
+};
+
+</script>
+<script>
+/* =========================================================================
+ * script.js — renders the "Agency" dashboard from config.js
+ * -------------------------------------------------------------------------
+ * Public API (available in the browser console as window.dashboard):
+ *   addDashboardSection(section, index?)   removeDashboardSection(id)
+ *   moveDashboardSection(id, newIndex)     updateDashboardValue(path, value)
+ *   addNavigationItem(item, index?)        removeNavigationItem(id)
+ *   registerSectionType(type, renderFn)    showPage(id)
+ *   createCard / createStatistic / createButton / createNavigationItem
+ * ========================================================================= */
+(function () {
+  "use strict";
+
+  const cfg = dashboardConfig;
+
+  /* ======================= Small helpers ======================= */
+
+  /** Create an element with an optional class name. */
+  function h(tag, className) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    return node;
+  }
+
+  /** Read a value from the config using a dotted path ("statistics.direct.register"). */
+  function getByPath(obj, path) {
+    return String(path).split(".").reduce((o, k) => (o == null ? undefined : o[k]), obj);
+  }
+
+  /** Write a value into the config using a dotted path. */
+  function setByPath(obj, path, value) {
+    const keys = String(path).split(".");
+    const last = keys.pop();
+    const target = keys.reduce((o, k) => (o[k] = o[k] ?? {}), obj);
+    target[last] = value;
+  }
+
+  const fmt = (v) => (v === undefined || v === null ? "" : String(v));
+
+  /* ======================= Icons ======================= */
+
+  // Simple line icons (24x24). Use the key in config as `icon: "gift"`.
+  // You can also pass raw "<svg>…</svg>", an image URL, or an emoji instead.
+  const ICONS = {
+    bell:      '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+    chevron:   '<path d="M9 6l6 6-6 6"/>',
+    copy:      '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
+    gift:      '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8h14v-8M7.5 8a2.5 2.5 0 1 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 1 1 0 5"/>',
+    clipboard: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12h7M8.5 16h5"/>',
+    users:     '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.3c2 .8 3.5 2.7 3.5 5.7"/>',
+    dollar:    '<circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c-.4-1-1.4-1.6-2.8-1.6-1.6 0-2.8.9-2.8 2.1 0 3 5.8 1.4 5.8 4.4 0 1.2-1.2 2.1-3 2.1-1.4 0-2.5-.6-3-1.7M12 6v1.6M12 16.4V18"/>',
+    book:      '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/>',
+    headset:   '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/>',
+    percent:   '<circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/><path d="M18 5L6 19"/>',
+    chart:     '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+    home:      '<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
+    star:      '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+    diamond:   '<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6M12 21L9 9M12 21l3-12"/>',
+    wallet:    '<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/>',
+    user:      '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>'
+  };
+
+  /** Build an icon node from a name, raw SVG, image URL or emoji. */
+  function createIcon(name, color) {
+    let node;
+    if (ICONS[name]) {
+      const wrap = h("span");
+      wrap.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[name] + "</svg>";
+      node = wrap.firstChild;
+    } else if (typeof name === "string" && name.trim().startsWith("<svg")) {
+      const wrap = h("span");
+      wrap.innerHTML = name.trim();
+      node = wrap.firstChild;
+      node.classList.add("icon");
+    } else if (typeof name === "string" && /^(https?:|\.{0,2}\/|data:)|\.(png|jpe?g|svg|gif|webp)$/i.test(name)) {
+      node = h("img", "icon-img");
+      node.src = name;
+      node.alt = "";
+    } else {
+      node = h("span", "icon-emoji");
+      node.textContent = name || "";
+    }
+    if (color) node.style.color = color;
+    return node;
+  }
+
+  /* ======================= Theme ======================= */
+
+  /** Copy config.colors into CSS variables (primaryDark -> --primary-dark). */
+  function applyTheme() {
+    const root = document.documentElement.style;
+    Object.entries(cfg.colors || {}).forEach(([key, val]) => {
+      root.setProperty("--" + key.replace(/[A-Z]/g, (m) => "-" + m.toLowerCase()), val);
+    });
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta && cfg.colors && cfg.colors.primary) meta.setAttribute("content", cfg.colors.primary);
+  }
+
+  /* ======================= Toast + clipboard ======================= */
+
+  let toastTimer;
+  function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+  }
+
+  async function copyText(text, message) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        // Fallback for file:// or older browsers
+        const ta = h("textarea");
+        ta.value = text;
+        ta.style.cssText = "position:fixed;opacity:0;";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      showToast(message || "Copied");
+    } catch (err) {
+      showToast("Copy failed");
+    }
+  }
+
+  /* ======================= Actions ======================= */
+
+  /** One place that runs every configurable click action. */
+  function handleAction(action) {
+    if (!action) return;
+    switch (action.type) {
+      case "copy":
+        copyText(fmt(getByPath(cfg, action.source) ?? action.value), action.message);
+        break;
+      case "link":
+        if (action.url) window.open(action.url, action.target || "_blank", "noopener");
+        else showToast("No link set");
+        break;
+      case "toast":
+        showToast(action.message || "");
+        break;
+      case "page":
+        showPage(action.page);
+        break;
+      case "custom":
+        if (typeof action.handler === "function") action.handler();
+        break;
+    }
+  }
+
+  /* ======================= Components ======================= */
+
+  /** Value-over-label statistic. `item` = { label, path | value, valueColor, labelColor } */
+  function createStatistic(item) {
+    const box = h("div", "stat");
+    const value = h("span", "stat-value");
+    if (item.path) {
+      value.dataset.bind = item.path;                 // lets updateDashboardValue() find it
+      value.textContent = fmt(getByPath(cfg, item.path));
+    } else {
+      value.textContent = fmt(item.value);
+    }
+    if (item.valueColor) value.style.color = item.valueColor;
+    const label = h("span", "stat-label");
+    label.textContent = item.label || "";
+    if (item.labelColor) label.style.color = item.labelColor;
+    box.append(value, label);
+    return box;
+  }
+
+  /** Full-width primary button (e.g. INVITATION LINK). */
+  function createButton(sec) {
+    const btn = h("button", "btn-primary");
+    btn.type = "button";
+    btn.textContent = sec.label || "";
+    btn.addEventListener("click", () => handleAction(sec.action));
+    return btn;
+  }
+
+  /** List card: icon + label + (chevron | code & copy icon). */
+  function createCard(sec) {
+    const card = h("button", "card");
+    card.type = "button";
+
+    const icon = h("span", "card-icon");
+    icon.appendChild(createIcon(sec.icon, sec.iconColor));
+
+    const label = h("span", "card-label");
+    label.textContent = sec.label || "";
+
+    const right = h("span", "card-right");
+    if (sec.right && sec.right.kind === "copy") {
+      const code = h("span", "card-code");
+      code.dataset.bind = sec.right.source;
+      code.textContent = fmt(getByPath(cfg, sec.right.source));
+      right.append(code, createIcon("copy"));
+    } else {
+      const chev = createIcon("chevron");
+      chev.classList.add("card-chevron");
+      right.appendChild(chev);
+    }
+
+    card.append(icon, label, right);
+    card.addEventListener("click", () => handleAction(sec.action));
+    return card;
+  }
+
+  /** Red hero: commission, status pill, hint and the two-column stats box. */
+  function createHero() {
+    const hero = h("section", "hero");
+
+    const amount = h("div", "hero-commission");
+    amount.dataset.bind = "commission";
+    amount.textContent = fmt(cfg.commission);
+
+    const pill = h("div", "hero-pill");
+    pill.textContent = cfg.commissionStatus;
+
+    const hint = h("p", "hero-hint");
+    hint.textContent = cfg.commissionHint;
+
+    const stats = h("div", "hero-stats");
+    (cfg.heroStats || []).forEach((col) => {
+      const c = h("div", "hero-col");
+      const title = h("div", "hero-col-title");
+      title.textContent = col.title;
+      const body = h("div", "hero-col-body");
+      col.rows.forEach((row) => body.appendChild(createStatistic(row)));
+      c.append(title, body);
+      stats.appendChild(c);
+    });
+
+    const pillWrap = h("div");
+    pillWrap.appendChild(pill);
+    hero.append(amount, pillWrap, hint, stats);
+    return hero;
+  }
+
+  /** "Promotion data" card with a 2x2 statistics grid. */
+  function createPromotion(sec) {
+    const box = h("section", "promo");
+    const head = h("div", "promo-head");
+    head.appendChild(createIcon(sec.icon, sec.iconColor));
+    const title = h("span");
+    title.textContent = sec.title || "";
+    head.appendChild(title);
+
+    const grid = h("div", "promo-grid");
+    (sec.items || []).forEach((item) => grid.appendChild(createStatistic(item)));
+    box.append(head, grid);
+    return box;
+  }
+
+  /* ---------- Section registry: add your own section types here ---------- */
+  const sectionRenderers = {
+    hero: createHero,
+    button: createButton,
+    card: createCard,
+    promotion: createPromotion
+  };
+
+  function registerSectionType(type, renderFn) {
+    sectionRenderers[type] = renderFn;
+  }
+
+  function createSection(sec) {
+    const render = sectionRenderers[sec.type];
+    if (!render) {
+      console.warn("Unknown section type:", sec.type);
+      return null;
+    }
+    const node = render(sec);
+    node.dataset.sectionId = sec.id || "";
+    return node;
+  }
+
+  /* ======================= Dashboard rendering ======================= */
+
+  function renderDashboard() {
+    const host = document.getElementById("dashboard-sections");
+    host.replaceChildren();
+    cfg.sections.forEach((sec) => {
+      const node = createSection(sec);
+      if (node) host.appendChild(node);
+    });
+  }
+
+  /** Add a new section (card, button, …) — optionally at a given position. */
+  function addDashboardSection(section, index) {
+    if (!section.id) section.id = "section-" + Date.now();
+    if (typeof index === "number") cfg.sections.splice(index, 0, section);
+    else cfg.sections.push(section);
+    renderDashboard();
+  }
+
+  function removeDashboardSection(id) {
+    cfg.sections = cfg.sections.filter((s) => s.id !== id);
+    renderDashboard();
+  }
+
+  function moveDashboardSection(id, newIndex) {
+    const from = cfg.sections.findIndex((s) => s.id === id);
+    if (from < 0) return;
+    const [item] = cfg.sections.splice(from, 1);
+    cfg.sections.splice(newIndex, 0, item);
+    renderDashboard();
+  }
+
+  /** Change a config value by path and refresh every place that shows it. */
+  function updateDashboardValue(path, value) {
+    setByPath(cfg, path, value);
+    document.querySelectorAll('[data-bind="' + path + '"]').forEach((n) => (n.textContent = fmt(value)));
+  }
+
+  /* ======================= Header ======================= */
+
+  function renderHeader() {
+    document.getElementById("app-title").textContent = cfg.title;
+    document.title = cfg.title;
+    const btn = document.getElementById("notify-btn");
+    btn.replaceChildren(createIcon((cfg.notification || {}).icon || "bell"));
+    btn.onclick = () => handleAction((cfg.notification || {}).action);
+  }
+
+  /* ======================= Navigation & pages ======================= */
+
+  function createNavigationItem(item) {
+    const btn = h("button", "nav-item" + (item.featured ? " featured" : ""));
+    btn.type = "button";
+    btn.dataset.navId = item.id;
+
+    const iconWrap = h("span", "nav-icon-wrap");
+    iconWrap.appendChild(createIcon(item.icon));
+    const label = h("span", "nav-label");
+    label.textContent = item.label;
+
+    btn.append(iconWrap, label);
+    btn.addEventListener("click", () => showPage(item.id));
+    return btn;
+  }
+
+  function renderNavigation() {
+    const nav = document.getElementById("bottom-nav");
+    nav.replaceChildren(...cfg.navigation.map(createNavigationItem));
+    highlightNav();
+  }
+
+  function highlightNav() {
+    document.querySelectorAll(".nav-item").forEach((b) => {
+      const on = b.dataset.navId === cfg.activeNav;
+      b.classList.toggle("active", on);
+      if (on) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    });
+  }
+
+  /** Switch between the dashboard and placeholder pages. */
+  function showPage(id) {
+    const item = cfg.navigation.find((n) => n.id === id);
+    if (!item) return;
+    cfg.activeNav = id;
+    highlightNav();
+
+    const dash = document.getElementById("dashboard-sections");
+    const page = document.getElementById("page-placeholder");
+    const title = document.getElementById("app-title");
+
+    const acct = document.getElementById("account-page");
+    acct.hidden = true;
+    document.getElementById("app").classList.remove("on-account");
+
+    if (item.view === "dashboard") {
+      dash.hidden = false;
+      page.hidden = true;
+      title.textContent = cfg.title;
+    } else if (item.view === "account") {
+      dash.hidden = true;
+      page.hidden = true;
+      acct.hidden = false;
+      title.textContent = item.title || item.label;
+      document.getElementById("app").classList.add("on-account");
+      renderAccount();
+    } else {
+      dash.hidden = true;
+      page.hidden = false;
+      title.textContent = item.title || item.label;
+      page.innerHTML = "";
+      const h2 = h("h2");
+      h2.textContent = item.title || item.label;
+      const p = h("p");
+      p.textContent = item.message || "";
+      page.append(h2, p);
+    }
+    document.getElementById("app-main").scrollTop = 0;
+  }
+
+  function addNavigationItem(item, index) {
+    if (typeof index === "number") cfg.navigation.splice(index, 0, item);
+    else cfg.navigation.push(item);
+    renderNavigation();
+  }
+
+  function removeNavigationItem(id) {
+    cfg.navigation = cfg.navigation.filter((n) => n.id !== id);
+    renderNavigation();
+  }
+
+  /* ======================= Account page (added) ======================= */
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const ACCOUNT_ART = {
+    arwallet: '<rect x="5" y="10" width="30" height="22" rx="6" fill="#f4707e"/><rect x="5" y="10" width="30" height="8" rx="4" fill="#ff98a2"/><rect x="24" y="20" width="12" height="8" rx="4" fill="#fff"/><circle cx="29" cy="24" r="1.8" fill="#f4707e"/>',
+    deposit:  '<path d="M20 6c8 0 14 5 14 13 0 8-6 14-14 14S6 27 6 19C6 11 12 6 20 6z" fill="#fb9a3c"/><path d="M20 6c6 0 11 3 13 8-3-2-7-3-13-3S10 12 7 14c2-5 7-8 13-8z" fill="#ffc067"/><circle cx="15" cy="21" r="1.6" fill="#fff"/><circle cx="25" cy="21" r="1.6" fill="#fff"/>',
+    withdraw: '<rect x="4" y="9" width="32" height="22" rx="5" fill="#5b9cf5"/><rect x="4" y="9" width="32" height="8" rx="4" fill="#8bbaff"/><rect x="9" y="22" width="12" height="3" rx="1.5" fill="#fff"/>',
+    vip:      '<path d="M7 8l7 4 6-5 6 5 7-4-3 20c-.3 2-2 3.500-4 3.500H14c-2 0-3.700-1.500-4-3.500z" fill="#3ecf9a"/><path d="M14 18l6 8 6-8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
+    gameHistory: '<rect x="5" y="3" width="22" height="26" rx="5" fill="#5b8ff5"/><rect x="10" y="9" width="12" height="2.500" rx="1.200" fill="#fff"/><rect x="10" y="15" width="9" height="2.500" rx="1.200" fill="#fff"/><circle cx="25" cy="25" r="6" fill="#4a7de0" stroke="#fff" stroke-width="1.600"/><text x="25" y="28" font-size="8" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial">$</text>',
+    transaction: '<rect x="5" y="3" width="22" height="26" rx="5" fill="#3ddc97"/><rect x="10" y="9" width="12" height="2.500" rx="1.200" fill="#fff"/><rect x="10" y="15" width="9" height="2.500" rx="1.200" fill="#fff"/><circle cx="25" cy="25" r="6" fill="#26b87a" stroke="#fff" stroke-width="1.600"/><path d="M22 24h6M26 22l2 2-2 2M28 27h-6M24 25l-2 2 2 2" fill="none" stroke="#fff" stroke-width="1.200" stroke-linecap="round" stroke-linejoin="round"/>',
+    depositHist: '<rect x="5" y="3" width="22" height="26" rx="5" fill="#f7a1ab"/><rect x="10" y="9" width="12" height="2.500" rx="1.200" fill="#fff"/><rect x="10" y="15" width="9" height="2.500" rx="1.200" fill="#fff"/><path d="M12 23h8" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/>',
+    withdrawHist: '<rect x="3" y="9" width="26" height="19" rx="5" fill="#fba94a"/><rect x="3" y="9" width="26" height="7" rx="3.500" fill="#ffc77d"/><circle cx="25" cy="25" r="6" fill="#f08a1c" stroke="#fff" stroke-width="1.600"/><path d="M22.500 25.200l1.800 1.800 3.200-3.600" fill="none" stroke="#fff" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/>',
+    bell:   '<path d="M12 3a6 6 0 0 0-6 6c0 6-2.500 7-2.500 7h17S18 15 18 9a6 6 0 0 0-6-6z" fill="#f4a1a1"/><path d="M10 19a2 2 0 0 0 4 0z" fill="#ee7f7f"/>',
+    gift:   '<rect x="3" y="8" width="18" height="5" rx="1.500" fill="#ee7f7f"/><rect x="4.500" y="13" width="15" height="8" rx="1.500" fill="#f4a1a1"/><rect x="10.800" y="8" width="2.400" height="13" fill="#fff"/><path d="M12 8C9 8 7.500 3 10 3c1.800 0 2 5 2 5s.2-5 2-5c2.500 0 1 5-2 5z" fill="#ee7f7f"/>',
+    ticket: '<path d="M3 7h18v3.500a1.500 1.500 0 0 0 0 3V17H3v-3.500a1.500 1.500 0 0 0 0-3z" fill="#ee7f7f"/><path d="M9 7v10" stroke="#fff" stroke-width="1.200" stroke-dasharray="1.600 1.600"/>',
+    flag:   '<path d="M5 3v18" stroke="#ee7f7f" stroke-width="2" stroke-linecap="round"/><path d="M6 4h13l-3 4.500L19 13H6z" fill="#f4a1a1"/>',
+    bars:   '<rect x="3" y="12" width="4.500" height="9" rx="1" fill="#ee7f7f"/><rect x="9.800" y="4" width="4.500" height="17" rx="1" fill="#f4a1a1"/><rect x="16.500" y="9" width="4.500" height="12" rx="1" fill="#ee7f7f"/>',
+    globe:  '<circle cx="12" cy="12" r="9" fill="#f4a1a1"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="#ee7f7f" stroke-width="1.400"/>'
+  };
+
+  function accountArt(name, size, cls) {
+    const box = size === 24 ? "0 0 24 24" : (size === 36 ? "0 0 40 40" : "0 0 32 32");
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", box);
+    svg.setAttribute("aria-hidden", "true");
+    if (cls) svg.setAttribute("class", cls);
+    svg.innerHTML = ACCOUNT_ART[name] || "";
+    return svg;
+  }
+
+  /** Build the Account page (profile, balance, shortcuts and menu) from cfg.account. */
+  function renderAccount() {
+    const a = cfg.account || {};
+    const host = document.getElementById("account-page");
+    host.replaceChildren();
+
+    /* --- red header with avatar --- */
+    const top = h("div", "acct-top");
+    const profile = h("div", "acct-profile");
+    const avatar = h("img", "acct-avatar");
+    avatar.src = a.avatar || "";
+    avatar.alt = "Profile picture";
+    avatar.draggable = false;
+
+    const info = h("div", "acct-info");
+    const name = h("div", "acct-name");
+    const nameText = h("span");
+    nameText.textContent = a.name || "";
+    name.appendChild(nameText);
+    if (a.vip) {
+      const vip = h("span", "acct-vip");
+      vip.textContent = a.vip;
+      name.appendChild(vip);
+    }
+    const uid = h("div", "acct-uid");
+    const uidLabel = h("span"); uidLabel.textContent = "UID";
+    const sep = h("span", "acct-uid-sep"); sep.textContent = "|";
+    const uidVal = h("span"); uidVal.textContent = a.uid || "";
+    const copyBtn = h("button", "acct-copy");
+    copyBtn.type = "button";
+    copyBtn.setAttribute("aria-label", "Copy UID");
+    copyBtn.appendChild(createIcon("copy"));
+    copyBtn.addEventListener("click", () => copyText(fmt(a.uid), "UID copied"));
+    uid.append(uidLabel, sep, uidVal, copyBtn);
+    const login = h("div", "acct-login");
+    login.textContent = "Last login: " + fmt(a.lastLogin);
+    info.append(name, uid, login);
+    profile.append(avatar, info);
+    top.appendChild(profile);
+
+    /* --- balance card --- */
+    const bal = h("section", "acct-balance");
+    const balLabel = h("div", "acct-balance-label");
+    balLabel.textContent = "Total balance";
+    const row = h("div", "acct-balance-row");
+    const amount = h("span", "acct-balance-amount");
+    amount.dataset.bind = "account.balance";
+    amount.textContent = fmt(a.balance);
+    const refresh = h("button", "acct-refresh");
+    refresh.type = "button";
+    refresh.setAttribute("aria-label", "Refresh balance");
+    refresh.innerHTML = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.400-5.700M20 4v4.500h-4.500"/></svg>';
+    refresh.addEventListener("click", () => {
+      refresh.classList.remove("spin");
+      void refresh.offsetWidth;
+      refresh.classList.add("spin");
+      showToast("Balance refreshed");
+    });
+    row.append(amount, refresh);
+
+    const actions = h("div", "acct-actions");
+    (a.quickActions || []).forEach((q) => {
+      const b = h("button", "acct-action");
+      b.type = "button";
+      const lbl = h("span"); lbl.textContent = q.label;
+      b.append(accountArt(q.icon, 36), lbl);
+      b.addEventListener("click", () => handleAction(q.action));
+      actions.appendChild(b);
+    });
+    bal.append(balLabel, row, actions);
+
+    /* --- history tiles --- */
+    const tiles = h("div", "acct-tiles");
+    (a.tiles || []).forEach((t) => {
+      const b = h("button", "acct-tile");
+      b.type = "button";
+      const text = h("span", "acct-tile-text");
+      const title = h("span", "acct-tile-title"); title.textContent = t.title;
+      const sub = h("span", "acct-tile-sub"); sub.textContent = t.sub;
+      text.append(title, sub);
+      b.append(accountArt(t.icon, 32), text);
+      b.addEventListener("click", () => handleAction(t.action));
+      tiles.appendChild(b);
+    });
+
+    /* --- menu list --- */
+    const list = h("div", "acct-list");
+    (a.menu || []).forEach((m) => {
+      const b = h("button", "acct-row");
+      b.type = "button";
+      const ico = accountArt(m.icon, 24, "acct-row-icon");
+      const label = h("span", "acct-row-label"); label.textContent = m.label;
+      b.append(ico, label);
+      if (m.valuePath) {
+        const val = h("span", "acct-row-value");
+        val.dataset.bind = m.valuePath;
+        val.textContent = fmt(getByPath(cfg, m.valuePath));
+        b.appendChild(val);
+      }
+      const chev = createIcon("chevron");
+      b.appendChild(chev);
+      b.addEventListener("click", () => handleAction(m.action));
+      list.appendChild(b);
+    });
+
+    host.append(top, bal, tiles, list);
+  }
+
+  /* ======================= Init ======================= */
+
+  function init() {
+    applyTheme();
+    renderHeader();
+    renderDashboard();
+    renderNavigation();
+    showPage(cfg.activeNav);
+  }
+
+  window.dashboard = {
+    config: cfg,
+    createCard, createStatistic, createButton, createNavigationItem,
+    addDashboardSection, removeDashboardSection, moveDashboardSection,
+    updateDashboardValue, addNavigationItem, removeNavigationItem,
+    registerSectionType, showPage, showToast, copyText
+  };
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
+
+</script>
+
+</head>
+<body>
+  <!-- Mobile-sized app shell (centered preview on desktop) -->
+  <div class="app" id="app">
+
+    <header class="app-header">
+      <h1 class="app-title" id="app-title">Agency</h1>
+      <button class="icon-btn" id="notify-btn" type="button" aria-label="Notifications"></button>
+    </header>
+
+    <main class="app-main" id="app-main">
+      <!-- Dashboard sections are generated from config.js -->
+      <div id="dashboard-sections"></div>
+      <!-- Placeholder page for the other bottom-nav tabs -->
+      <section class="page-placeholder" id="page-placeholder" hidden></section>
+      <!-- Account page (profile screen) -->
+      <section class="account-page" id="account-page" hidden></section>
+    </main>
+
+    <nav class="bottom-nav" id="bottom-nav" aria-label="Main navigation"></nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+</body>
+</html>
